@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praja.AI Sequence</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff;
+        }
+
+        .container {
+            background: white;
+            padding: 1rem;
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="mermaid">
+            sequenceDiagram
+            autonumber
+            actor C as 👤 Citizen
+            participant FE as 📱 App (React)
+            participant AI as 🧠 AI Service (FastAPI)
+            participant DB as ☁️ Supabase DB
+            actor A as 👮 Admin
+
+            Note over C, FE: Phase 1: AI-Assisted Reporting
+            C->>FE: 1. Opens App & Clicks "Locate Me"
+            FE->>FE: Captures GPS Coordinates
+            C->>FE: 2. Types Description (e.g. "Broken Road")
+            FE->>AI: POST /analyze {text: "Broken Road"}
+            activate AI
+            AI->>AI: NLP Classification (BERT)
+            AI->>AI: Sentiment Analysis
+            AI-->>FE: Returns {Category: "Roads", Priority: "High"}
+            deactivate AI
+            FE->>C: Auto-fills Form Tags (Magic ✨)
+
+            Note over C, DB: Phase 2: Secure Submission
+            C->>FE: 3. Clicks "Submit"
+            FE->>DB: INSERT into 'grievances' table
+            activate DB
+            DB->>DB: Check Auth & RLS Policies
+            DB-->>FE: Success (201 OK)
+            deactivate DB
+            FE-->>C: Shows "Success" Message
+
+            Note over DB, A: Phase 3: Real-Time Governance
+            rect rgb(240, 255, 240)
+            DB-)FE: ⚡ Real-time Event (Broadcast)
+            FE->>A: Dashboard Counter Updates (+1)
+            FE->>A: Map Marker Appears Instantly
+            end
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,1 @@
+export { GrievanceTable } from './GrievanceTable';

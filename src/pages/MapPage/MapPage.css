@@ -1,0 +1,109 @@
+/* MapPage Styles */
+.map-page {
+    height: calc(100vh - 76px);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.map-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.map-page-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.map-page-stats {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.map-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: var(--font-size-sm);
+}
+
+.map-stat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.map-stat-dot.critical {
+    background: #ef4444;
+}
+
+.map-stat-dot.medium {
+    background: #f59e0b;
+}
+
+.map-stat-dot.low {
+    background: #22c55e;
+}
+
+.map-content {
+    flex: 1;
+    min-height: 500px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    position: relative;
+    /* Ensure relative positioning for absolute children */
+}
+
+/* Category Filter Pills */
+.map-filters {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.filter-pill:hover {
+    border-color: var(--color-primary-400);
+    color: var(--text-primary);
+}
+
+.filter-pill.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+@media (max-width: 768px) {
+    .map-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .map-page-stats {
+        width: 100%;
+        overflow-x: auto;
+    }
+}
